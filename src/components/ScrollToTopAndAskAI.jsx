@@ -114,12 +114,14 @@ export function ScrollToTopAndAskAI() {
   return (
     <>
       {/* Floating Action Button Cluster */}
-      <div className="floating-actions-dock" aria-label="Quick actions">
+      <div className="floating-actions-dock" role="group" aria-label="Quick actions">
         {/* Ask AI Button */}
         <motion.button
           type="button"
           className="float-action-btn ask-ai-btn"
           aria-label="Open Avenqeo site assistant"
+          aria-haspopup="dialog"
+          aria-expanded={dialogOpen}
           title="Open Avenqeo site assistant"
           onClick={() => setDialogOpen((open) => !open)}
           whileHover={{ scale: 1.08 }}
