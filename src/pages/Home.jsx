@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowRight,
@@ -79,7 +79,7 @@ const agents = [
     progress: ['Intent matched', 'Order verified', 'Policy check', 'Response drafted'],
     outcome: 'The refund request is resolved within policy and the customer receives a clear follow-up with a status timeline.',
     accent: 'support',
-    tone: '#F06464',
+    tone: '#36b9ea',
     demo: {
       label: 'Approval queue',
       status: 'Awaiting review',
@@ -99,7 +99,7 @@ const agents = [
     progress: ['Audience brief', 'Campaign themes', 'Content drafts', 'Approval review'],
     outcome: 'The campaign concept is ready for review with messaging, pillars and draft content mapped across channels.',
     accent: 'marketing',
-    tone: '#00AFA0',
+    tone: '#8976eb',
     demo: {
       label: 'Campaign routing',
       status: 'Awaiting approval',
@@ -119,7 +119,7 @@ const agents = [
     progress: ['Request logged', 'Workflow checks', 'Approvals pending', 'Launch summary'],
     outcome: 'The onboarding timeline is structured, missing approvals are surfaced and the next owners are clearly assigned.',
     accent: 'operations',
-    tone: '#E6B325',
+    tone: '#56cfb5',
     demo: {
       label: 'Operational flow',
       status: 'Processing',
@@ -139,7 +139,7 @@ const agents = [
     progress: ['Conversations grouped', 'Themes identified', 'Guidance prepared', 'Issues routed'],
     outcome: 'Community themes are summarised and priority questions are routed with clear, consistent response guidance.',
     accent: 'community',
-    tone: '#7657D8',
+    tone: '#6685ed',
     demo: {
       label: 'Community workflow',
       status: 'Ready for review',
@@ -151,10 +151,10 @@ const agents = [
 const workflowStages = ['Understand', 'Decide', 'Execute', 'Report']
 
 const challengeStyles = {
-  repetitive: { color: '#3B82F6', background: '#DBEAFE', icon: MessageSquareText },
-  disconnected: { color: '#6366F1', background: '#E0E7FF', icon: Clock },
-  capacity: { color: '#14B8A6', background: '#CCFBF1', icon: ChartNoAxesCombined },
-  focus: { color: '#7657D8', background: '#EEE7FF', icon: Target },
+  repetitive: { color: '#238bd0', background: '#e1f3ff', icon: MessageSquareText },
+  disconnected: { color: '#5e7ee2', background: '#e8efff', icon: Clock },
+  capacity: { color: '#27a98c', background: '#ddf7ef', icon: ChartNoAxesCombined },
+  focus: { color: '#8976eb', background: '#eeeaff', icon: Target },
 }
 
 function AgentRoleIcon({ agent, size = 14 }) {
@@ -168,14 +168,10 @@ function AgentRoleIcon({ agent, size = 14 }) {
 }
 
 const industries = [
-  { name: 'Banking and Financial Services', description: 'Support onboarding, service triage and policy-driven customer journeys.' },
-  { name: 'Healthcare', description: 'Coordinate patient-facing service workflows while supporting approved operational processes.' },
-  { name: 'Retail and E-commerce', description: 'Manage support volume, fulfilment updates and campaign coordination across teams.' },
-  { name: 'Education', description: 'Assist with admissions, department requests and student support administration.' },
-  { name: 'Manufacturing', description: 'Track operational tasks, vendor follow-ups and recurring process coordination.' },
-  { name: 'Real Estate', description: 'Organise buyer communications, workflow coordination and document handling.' },
-  { name: 'IT and Technology', description: 'Support internal operations, service processes and workflow execution at scale.' },
-  { name: 'Professional Services', description: 'Help teams manage client requests, internal operations and knowledge-heavy work.' },
+  { name: 'Healthcare', emoji: '🏥', description: 'Coordinate patient-facing service workflows while supporting approved operational processes.' },
+  { name: 'Retail and E-commerce', emoji: '🛍️', description: 'Manage support volume, fulfilment updates and campaign coordination across teams.' },
+  { name: 'Education', emoji: '🎓', description: 'Assist with admissions, department requests and student support administration.' },
+  { name: 'Real Estate', emoji: '🏠', description: 'Organise buyer communications, workflow coordination and document handling.' },
 ]
 
 const integrationTypes = [
@@ -188,7 +184,7 @@ const integrationTypes = [
 ]
 
 const ecosystemNodes = ['Supported AI assistants', ...integrationTypes]
-const integrationAccents = ['#8B5CF6', '#3B82F6', '#6366F1', '#14B8A6', '#F59E0B', '#10B981', '#4F46E5']
+const integrationAccents = ['#6685ed', '#238bd0', '#5e7ee2', '#27a98c', '#36b9ea', '#56cfb5', '#8976eb']
 const ecosystemBenefits = [
   {
     title: 'Connect across your stack',
@@ -212,27 +208,48 @@ function SectionLabel({ children }) {
 }
 
 function HeroDashboard() {
-  const [activeIndex, setActiveIndex] = useState(1)
-  const [progressStep, setProgressStep] = useState(0)
+  const [cyclePosition, setCyclePosition] = useState(0)
+  const dashboardRef = useRef(null)
+  const isInView = useInView(dashboardRef, { once: false, amount: 0.2 })
+  const prefersReducedMotion = useReducedMotion()
+  const activeIndex = Math.floor(cyclePosition / workflowStages.length)
+  const progressStep = cyclePosition % workflowStages.length
 
   useEffect(() => {
+    if (!isInView || prefersReducedMotion) return
+
     const timer = window.setInterval(() => {
-      setProgressStep((current) => {
-        if (current >= 3) {
-          setActiveIndex((index) => (index + 1) % agents.length)
-          return 0
-        }
-        return current + 1
-      })
+      setCyclePosition((position) => (position + 1) % (agents.length * workflowStages.length))
     }, 1500)
     return () => window.clearInterval(timer)
-  }, [])
+  }, [isInView, prefersReducedMotion])
+
+  const handleDashboardPointerMove = (event) => {
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const relativeX = (event.clientX - bounds.left) / bounds.width - 0.5
+    const relativeY = (event.clientY - bounds.top) / bounds.height - 0.5
+    const rotateX = Math.max(-1.5, Math.min(1.5, -relativeY * 3))
+    const rotateY = -2 + Math.max(-1.5, Math.min(1.5, relativeX * 3))
+
+    event.currentTarget.style.setProperty('--dashboard-rotate-x', `${rotateX}deg`)
+    event.currentTarget.style.setProperty('--dashboard-rotate-y', `${rotateY}deg`)
+  }
+
+  const resetDashboardPointer = (event) => {
+    event.currentTarget.style.setProperty('--dashboard-rotate-x', '0deg')
+    event.currentTarget.style.setProperty('--dashboard-rotate-y', '-2deg')
+  }
 
   const activeAgent = agents[activeIndex]
 
   return (
     <motion.div
+      ref={dashboardRef}
       className="hero-dashboard"
+      onPointerMove={handleDashboardPointerMove}
+      onPointerLeave={resetDashboardPointer}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
@@ -361,7 +378,7 @@ function Hero() {
           >
             Your next best hire
             <br className="desktop-break" />
-            might not be human.
+            {' '}might not be <span className="hero-highlight">human.</span>
           </motion.h1>
 
           <motion.p
@@ -393,7 +410,20 @@ function Hero() {
               visible: { opacity: 1, transition: { duration: 0.6 } }
             }}
           >
-            Four specialised roles. Endless possibilities. One intelligent direction.
+            <span className="hero-tagline-item">
+              <span className="hero-tagline-icon"><UsersRound size={15} aria-hidden="true" /></span>
+              Four specialised roles.
+            </span>
+            <span className="hero-tagline-divider" aria-hidden="true" />
+            <span className="hero-tagline-item">
+              <span className="hero-tagline-icon"><Sparkles size={15} aria-hidden="true" /></span>
+              Endless possibilities.
+            </span>
+            <span className="hero-tagline-divider" aria-hidden="true" />
+            <span className="hero-tagline-item">
+              <span className="hero-tagline-icon"><Target size={15} aria-hidden="true" /></span>
+              One intelligent direction.
+            </span>
           </motion.p>
         </motion.div>
 
@@ -411,7 +441,7 @@ function PhilosophyVisual() {
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <div className="philosophy-visual" aria-label="Human teams and AI employees coordinate work toward shared outcomes">
+    <div className="philosophy-visual" role="img" aria-label="Human teams and AI employees coordinate work toward shared outcomes">
       {/* Background Orbital Rings with smooth breathing & rotation */}
       <div className="philosophy-orbit orbit-one" />
       <div className="philosophy-orbit orbit-two" />
@@ -562,9 +592,17 @@ function PhilosophyVisual() {
 function BusinessChallenge() {
   const [selectedChallenge, setSelectedChallenge] = useState(challenges[0].id)
   const [rotationReset, setRotationReset] = useState(0)
+  const [isHovered, setIsHovered] = useState(false)
+  const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false)
+  const sectionRef = useRef(null)
+  const isInView = useInView(sectionRef, { once: false, amount: 0.1 })
+  const prefersReducedMotion = useReducedMotion()
   const activeChallenge = challenges.find((challenge) => challenge.id === selectedChallenge) || challenges[0]
+  const isPaused = isHovered || hasKeyboardFocus
 
   useEffect(() => {
+    if (!isInView || prefersReducedMotion || isPaused) return undefined
+
     const timer = window.setInterval(() => {
       setSelectedChallenge((activeId) => {
         const activeIndex = challenges.findIndex((challenge) => challenge.id === activeId)
@@ -573,15 +611,32 @@ function BusinessChallenge() {
     }, 9500)
 
     return () => window.clearInterval(timer)
-  }, [rotationReset])
+  }, [isInView, isPaused, prefersReducedMotion, rotationReset])
 
   const selectChallenge = (challengeId) => {
     setSelectedChallenge(challengeId)
     setRotationReset((current) => current + 1)
   }
 
+  const handleBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setHasKeyboardFocus(false)
+    }
+  }
+
   return (
-    <section className="section challenge-section" id="solutions">
+    <section
+      ref={sectionRef}
+      className="section challenge-section"
+      id="solutions"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onPointerDownCapture={() => setHasKeyboardFocus(false)}
+      onFocusCapture={(event) => {
+        if (event.target.matches(':focus-visible')) setHasKeyboardFocus(true)
+      }}
+      onBlurCapture={handleBlur}
+    >
       <div className="container">
         <SectionLabel>THE BUSINESS CHALLENGE</SectionLabel>
         <motion.div
@@ -598,13 +653,14 @@ function BusinessChallenge() {
         </motion.div>
 
         <div className="challenge-layout">
-          <div className="challenge-selector">
+          <div className="challenge-selector" role="group" aria-label="Select a business challenge">
             {challenges.map((challenge, index) => (
               <motion.button
                 key={challenge.id}
                 type="button"
                 className={`challenge-option ${challenge.id === selectedChallenge ? 'is-selected' : ''}`}
                 style={{ '--challenge-accent': challengeStyles[challenge.id].color }}
+                aria-pressed={challenge.id === selectedChallenge}
                 onClick={() => selectChallenge(challenge.id)}
                 initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -754,7 +810,7 @@ function WorkforceSelector() {
         </motion.div>
 
         <div className="workforce-layout">
-          <div className="employee-list">
+          <div className="employee-list" role="group" aria-label="Choose an AI employee">
             {agents.map((agent, idx) => (
               <motion.button
                 key={agent.id}
@@ -762,6 +818,7 @@ function WorkforceSelector() {
                 type="button"
                 className={`employee-tab ${agent.id === activeId ? 'is-selected' : ''}`}
                 style={{ '--role-accent': agent.tone }}
+                aria-pressed={agent.id === activeId}
                 onClick={() => setActiveId(agent.id)}
                 initial={{ opacity: 0, x: -14 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -910,16 +967,15 @@ function ProductDemo() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
         >
-          <div className="demo-tabs" role="tablist" aria-label="AI employee demos">
+          <div className="demo-tabs" role="group" aria-label="AI employee demos">
             {agents.map((agent) => (
               <button
                 key={agent.id}
                 type="button"
                 className={`demo-tab ${agent.id === activeId ? 'is-active' : ''}`}
                 style={{ '--role-accent': agent.tone }}
+                aria-pressed={agent.id === activeId}
                 onClick={() => setActiveId(agent.id)}
-                role="tab"
-                aria-selected={agent.id === activeId}
               >
                 <span className={`tab-dot ${agent.accent}`} />
                 {agent.name}
@@ -1051,7 +1107,7 @@ function HowItWorks() {
           >
             <span className="workflow-card-label"><MessageSquareText size={14} /> Incoming request</span>
             <strong>Prepare a response to a customer request</strong>
-            <small>Customer Support AI · Request #2048</small>
+            <small>Support AI · Request #2048</small>
           </motion.div>
           <div className="workflow-main" style={{ '--workflow-progress': `${workflowStep >= 5 ? 100 : Math.max(0, ((workflowStep - 1) / 3) * 100)}%` }}>
             <div className="workflow-stage-list">
@@ -1116,7 +1172,7 @@ function Industries() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.3, delay: index * 0.04 }}
             >
-              <span className="card-number">{String(index + 1).padStart(2, '0')}</span>
+              <span className="card-number industry-emoji" aria-hidden="true">{industry.emoji}</span>
               <h3>{industry.name}</h3>
               <p>{industry.description}</p>
             </motion.article>
@@ -1333,7 +1389,7 @@ function FinalCTA() {
 
 export default function Home() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Hero />
       <BusinessChallenge />
       <WorkforceSelector />
@@ -1343,6 +1399,6 @@ export default function Home() {
       <Industries />
       <ResponsibleAIEcosystem />
       <FinalCTA />
-    </MotionConfig>
+    </>
   )
 }

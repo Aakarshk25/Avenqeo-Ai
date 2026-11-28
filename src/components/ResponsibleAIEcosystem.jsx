@@ -138,7 +138,6 @@ function ApplicationNode({ node, isActive }) {
     <div
       className={`rai-node rai-node--app${isActive ? ' is-active' : ''}`}
       role="group"
-      tabIndex={0}
       aria-label={`${node.name}. ${node.purpose}`}
     >
       <span className="rai-node__icon rai-node__icon--brand" style={{ '--brand-color': node.color }}>

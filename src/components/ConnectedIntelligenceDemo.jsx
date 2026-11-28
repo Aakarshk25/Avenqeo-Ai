@@ -74,6 +74,7 @@ const scenarios = [
   {
     id: 'campaign-launch',
     label: 'Campaign launch',
+    emoji: '🚀',
     platform: 'Marketing workspace',
     view: 'campaign',
     agent: 'Marketing AI',
@@ -90,6 +91,7 @@ const scenarios = [
   {
     id: 'operations-review',
     label: 'Operations task',
+    emoji: '⚙️',
     platform: 'Operations board',
     view: 'operations',
     agent: 'Operations AI',
@@ -360,11 +362,16 @@ function ConnectedIntelligenceDemo() {
                   aria-pressed={index === activeScenarioIndex}
                   onClick={() => setActiveScenarioIndex(index)}
                 >
-                  <span className={`demo-scenario-mark is-${scenario.platform.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
-                    <AppMark app={scenario.platform} />
-                  </span>
-                  <span className="demo-scenario-label">
-                    <strong>{scenario.label}</strong>
+                  {!scenario.emoji && (
+                    <span className={`demo-scenario-mark is-${scenario.platform.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+                      <AppMark app={scenario.platform} />
+                    </span>
+                  )}
+                  <span className={`demo-scenario-label${scenario.emoji ? ' has-emoji' : ''}`}>
+                    {scenario.emoji && <span className="demo-scenario-emoji" aria-hidden="true">{scenario.emoji}</span>}
+                    <strong>
+                      <span className="demo-scenario-title">{scenario.label}</span>
+                    </strong>
                     <small>{scenario.agent.replace(' AI', '')}</small>
                   </span>
                 </button>

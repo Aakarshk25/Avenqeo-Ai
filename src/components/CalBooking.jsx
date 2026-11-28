@@ -7,26 +7,26 @@ const CAL_NAMESPACE = 'avenqeo-demo'
 const CAL_EMBED_URL = 'https://app.cal.com/embed/embed.js'
 
 const calTheme = {
-  theme: 'dark',
+  theme: 'light',
   cssVarsPerTheme: {
-    dark: {
-      'cal-brand': '#22c55e',
-      'cal-brand-emphasis': '#16a34a',
-      'cal-brand-text': '#052e16',
-      'cal-text': '#cbd5e1',
-      'cal-text-emphasis': '#f8fafc',
-      'cal-text-subtle': '#94a3b8',
-      'cal-text-muted': '#64748b',
-      'cal-text-inverted': '#172947',
-      'cal-bg': '#172947',
-      'cal-bg-emphasis': '#243b60',
-      'cal-bg-subtle': '#1d3454',
-      'cal-bg-muted': '#1a2e4c',
-      'cal-bg-inverted': '#f8fafc',
-      'cal-border': '#405779',
-      'cal-border-emphasis': '#22c55e',
-      'cal-border-subtle': '#314a6b',
-      'cal-border-booker': '#365572',
+    light: {
+      'cal-brand': '#168bd0',
+      'cal-brand-emphasis': '#1268c2',
+      'cal-brand-text': '#ffffff',
+      'cal-text': '#435d77',
+      'cal-text-emphasis': '#142f4d',
+      'cal-text-subtle': '#60758b',
+      'cal-text-muted': '#7a8ea3',
+      'cal-text-inverted': '#ffffff',
+      'cal-bg': '#ffffff',
+      'cal-bg-emphasis': '#f3f8fc',
+      'cal-bg-subtle': '#f7fbff',
+      'cal-bg-muted': '#edf4fa',
+      'cal-bg-inverted': '#102b50',
+      'cal-border': '#d8e5f0',
+      'cal-border-emphasis': '#36b9ea',
+      'cal-border-subtle': '#e3edf5',
+      'cal-border-booker': '#dce8f2',
       radius: '12px',
     },
   },
@@ -141,7 +141,7 @@ export default function CalBooking() {
         calApi('inline', {
           elementOrSelector: container,
           calLink: CAL_LINK,
-          config: { layout: 'month_view', theme: 'dark' },
+          config: { layout: 'month_view', theme: 'light' },
         })
         observeBookingIframe()
       } catch (error) {

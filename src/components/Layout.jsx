@@ -7,9 +7,7 @@ const NAV_ITEMS = [
   { label: 'AI Workforce', href: '#workforce' },
   { label: 'Solutions', href: '#solutions' },
   { label: 'AI Ecosystem', href: '#integrations' },
-  { label: 'How It Works', href: '#how-it-works' },
   { label: 'Product Demo', href: '#product-experience' },
-  { label: 'Industries', href: '#industries' },
   { label: 'Responsible AI', href: '#responsible-ai' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -28,7 +26,7 @@ const FOOTER_COLUMNS = [
     title: 'Platform',
     links: [
       { label: 'AI Workforce', to: '/#workforce' },
-      { label: 'AI Ecosystem', to: '/#about' },
+      { label: 'AI Ecosystem', to: '/#integrations' },
       { label: 'How It Works', to: '/#how-it-works' },
       { label: 'Product Experience', to: '/#product-experience' },
       { label: 'Industries', to: '/#industries' },
@@ -88,7 +86,7 @@ export function Header() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${pathname === '/' ? ' is-home' : ''}${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-inner container">
         <Link className="brand" to="/#home" aria-label="AVENQEO AI home" onClick={closeMenu}>
           <img className="brand-logo" src="/avenqeo-logo-transparent.png" alt="Avenqeo AI" />
@@ -127,11 +125,61 @@ export function Header() {
 }
 
 export function Footer() {
+  const { pathname, hash } = useLocation()
+
+  const scrollToTop = () => {
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior
+    document.documentElement.style.scrollBehavior = 'auto'
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+    window.requestAnimationFrame(() => {
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+    })
+    window.setTimeout(() => {
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+      if (previousScrollBehavior) {
+        document.documentElement.style.scrollBehavior = previousScrollBehavior
+      } else {
+        document.documentElement.style.removeProperty('scroll-behavior')
+      }
+    }, 100)
+  }
+
+  useEffect(() => {
+    if (!hash) return undefined
+
+    const sectionId = decodeURIComponent(hash.slice(1))
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ block: 'start', behavior: 'auto' })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname, hash])
+
+  const handleFooterNavigation = (event) => {
+    const href = event.currentTarget.getAttribute('href')
+    if (!href) return
+
+    const destination = new URL(href, window.location.href)
+    if (!destination.hash) {
+      scrollToTop()
+      return
+    }
+
+    const sectionId = decodeURIComponent(destination.hash.slice(1))
+    if (destination.pathname !== window.location.pathname) return
+    window.requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ block: 'start', behavior: 'auto' })
+    })
+  }
+
   return (
     <footer className="site-footer">
       <div className="container footer-main">
         <div className="footer-brand-block">
-          <Link className="footer-brand" to="/#home" aria-label="Avenqeo AI home">
+          <Link className="footer-brand" to="/#home" aria-label="Avenqeo AI home" onClick={handleFooterNavigation}>
             <img className="footer-brand-logo" src="/avenqeo-logo-transparent.png" alt="" />
           </Link>
           <p className="footer-description">
@@ -164,7 +212,7 @@ export function Footer() {
               <h2>{column.title}</h2>
               <ul>
                 {column.links.map((link) => (
-                  <li key={link.label}><Link to={link.to}>{link.label}</Link></li>
+                  <li key={link.label}><Link to={link.to} onClick={handleFooterNavigation}>{link.label}</Link></li>
                 ))}
               </ul>
             </div>
@@ -175,9 +223,9 @@ export function Footer() {
       <div className="container footer-bottom">
         <span>© 2026 Avenqeo AI. All rights reserved.</span>
         <nav aria-label="Legal and contact links">
-          <Link to="/privacy-policy">Privacy</Link>
-          <Link to="/terms-of-service">Terms</Link>
-          <Link to="/#contact">Contact</Link>
+          <Link to="/privacy-policy" onClick={handleFooterNavigation}>Privacy</Link>
+          <Link to="/terms-of-service" onClick={handleFooterNavigation}>Terms</Link>
+          <Link to="/#contact" onClick={handleFooterNavigation}>Contact</Link>
         </nav>
       </div>
     </footer>

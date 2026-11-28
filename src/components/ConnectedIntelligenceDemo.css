@@ -318,14 +318,42 @@
 .demo-scenario-label strong,
 .demo-scenario-label small {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .demo-scenario-label strong {
   font-size: 9px;
   font-weight: 800;
+}
+
+.demo-scenario-label.has-emoji {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: 4px;
+}
+
+.demo-scenario-label.has-emoji strong,
+.demo-scenario-label.has-emoji small {
+  grid-column: 2;
+}
+
+.demo-scenario-title {
+  display: inline;
+}
+
+.demo-scenario-emoji {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: 1.15em;
+}
+
+.demo-scenario-label.has-emoji small {
+  margin-left: 0;
 }
 
 .demo-scenario-label small {
@@ -1295,6 +1323,20 @@
     grid-template-columns: 1fr;
   }
 
+  .demo-scenario-picker {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 1px 2px 6px;
+    scrollbar-color: rgba(125, 211, 252, .35) transparent;
+    scrollbar-width: thin;
+  }
+
+  .demo-scenario-button {
+    min-width: 185px;
+    flex: 0 0 185px;
+  }
+
   .mock-chat-surface,
   .facebook-preview-card,
   .campaign-preview-card,
@@ -1347,8 +1389,8 @@
   }
 
   .demo-scenario-button {
-    min-width: 135px;
-    flex: 0 0 135px;
+    min-width: 185px;
+    flex: 0 0 185px;
     min-height: 48px;
   }
 
@@ -1398,13 +1440,13 @@
 
 .workforce-demo-section {
   background:
-    radial-gradient(ellipse at 10% 12%, rgba(101, 156, 255, .16), transparent 36%),
-    radial-gradient(ellipse at 90% 86%, rgba(101, 214, 194, .08), transparent 38%),
-    linear-gradient(135deg, #172947, #243b60 80%);
+    radial-gradient(ellipse at 10% 12%, rgba(57, 185, 234, .18), transparent 36%),
+    radial-gradient(ellipse at 90% 86%, rgba(91, 212, 184, .12), transparent 38%),
+    linear-gradient(135deg, #081b36, #103354 80%);
 }
 
 .workforce-demo-section::before {
-  background: radial-gradient(ellipse at 52% 42%, rgba(139, 157, 255, .08), transparent 52%);
+  background: radial-gradient(ellipse at 52% 42%, rgba(75, 201, 237, .09), transparent 52%);
 }
 
 .workforce-demo-eyebrow {
@@ -1425,11 +1467,11 @@
 }
 
 .workforce-demo-product {
-  border-color: rgba(174, 193, 221, .28);
+  border-color: rgba(115, 207, 240, .3);
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(121, 165, 235, .14), transparent 42%),
-    linear-gradient(145deg, #2b4365, #1d3454 96%);
-  box-shadow: 0 24px 60px rgba(16, 35, 66, .22), inset 0 1px rgba(226, 232, 240, .08);
+    radial-gradient(ellipse at 50% 0%, rgba(75, 201, 237, .15), transparent 42%),
+    linear-gradient(145deg, #193c60, #102947 96%);
+  box-shadow: 0 26px 64px rgba(2, 19, 43, .32), inset 0 1px rgba(226, 232, 240, .09);
 }
 
 .demo-source-panel,
