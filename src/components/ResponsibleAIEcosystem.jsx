@@ -87,7 +87,7 @@ function CentralAvenqeoBot({ isActive }) {
       role="group"
       aria-label="Avenqeo AI central orchestration hub"
     >
-      <img className="rai-hub__brand" src="/avenqeo-logo.png" alt="Avenqeo AI" />
+      <span className="rai-hub__bot" aria-hidden="true">🤖</span>
       <span className="rai-hub__caption">Orchestration hub</span>
       <span className="rai-hub__detail">One accountable control layer</span>
     </div>

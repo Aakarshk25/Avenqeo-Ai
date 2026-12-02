@@ -89,10 +89,10 @@
 .booking-calendar-panel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #d6e5f0;
+  border: 1px solid var(--surface-card-border, #dfe6f0);
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 20px 50px rgba(20, 57, 91, .1), inset 0 1px rgba(255, 255, 255, .9);
+  box-shadow: 0 16px 38px rgba(30, 55, 90, .08), inset 0 1px rgba(255, 255, 255, .9);
 }
 
 .booking-calendar-header {

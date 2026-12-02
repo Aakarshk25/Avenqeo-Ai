@@ -43,6 +43,14 @@ const PAGE_METADATA = {
     title: 'Data Privacy & Security Draft | Avenqeo AI',
     description: 'Avenqeo AI data privacy and security draft. This page requires legal review before publication.',
   },
+  '/refund-policy': {
+    title: 'Refund & Cancellation Policy Draft | Avenqeo AI',
+    description: 'Avenqeo AI refund and cancellation policy draft. This page requires legal review before publication.',
+  },
+  '/legal-contact': {
+    title: 'Legal Contact & Grievance Draft | Avenqeo AI',
+    description: 'Avenqeo AI legal contact and grievance information draft. This page requires legal review before publication.',
+  },
 }
 
 function RouteMetadata() {
@@ -129,6 +137,8 @@ export default function App() {
             <Route path="/terms-of-service" element={<LegalPolicy type="terms" />} />
             <Route path="/cookie-policy" element={<LegalPolicy type="cookies" />} />
             <Route path="/data-privacy-security" element={<LegalPolicy type="security" />} />
+            <Route path="/refund-policy" element={<LegalPolicy type="refunds" />} />
+            <Route path="/legal-contact" element={<LegalPolicy type="contact" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

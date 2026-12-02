@@ -224,32 +224,12 @@ function HeroDashboard() {
     return () => window.clearInterval(timer)
   }, [isInView, prefersReducedMotion])
 
-  const handleDashboardPointerMove = (event) => {
-    if (prefersReducedMotion || event.pointerType !== 'mouse') return
-
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const relativeX = (event.clientX - bounds.left) / bounds.width - 0.5
-    const relativeY = (event.clientY - bounds.top) / bounds.height - 0.5
-    const rotateX = Math.max(-1.5, Math.min(1.5, -relativeY * 3))
-    const rotateY = -2 + Math.max(-1.5, Math.min(1.5, relativeX * 3))
-
-    event.currentTarget.style.setProperty('--dashboard-rotate-x', `${rotateX}deg`)
-    event.currentTarget.style.setProperty('--dashboard-rotate-y', `${rotateY}deg`)
-  }
-
-  const resetDashboardPointer = (event) => {
-    event.currentTarget.style.setProperty('--dashboard-rotate-x', '0deg')
-    event.currentTarget.style.setProperty('--dashboard-rotate-y', '-2deg')
-  }
-
   const activeAgent = agents[activeIndex]
 
   return (
     <motion.div
       ref={dashboardRef}
       className="hero-dashboard"
-      onPointerMove={handleDashboardPointerMove}
-      onPointerLeave={resetDashboardPointer}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}

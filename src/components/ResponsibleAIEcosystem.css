@@ -47,12 +47,12 @@
 
 .rai-ecosystem__frame {
   overflow: hidden;
-  border: 1px solid rgba(151, 181, 222, .62);
+  border: 1px solid var(--surface-card-border-alt, #d8e3f2);
   border-radius: 24px;
   background:
     radial-gradient(ellipse at 52% 43%, rgba(76, 143, 240, .08), transparent 42%),
     linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(240, 247, 255, .98));
-  box-shadow: 0 24px 62px rgba(34, 76, 134, .11), 0 3px 12px rgba(57, 118, 196, .045);
+  box-shadow: 0 18px 42px rgba(30, 55, 90, .08);
 }
 
 .rai-ecosystem__topline {
@@ -153,19 +153,19 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  border: 1px solid rgba(180, 199, 226, .68);
-  background: rgba(255, 255, 255, .95);
-  box-shadow: 0 7px 22px rgba(37, 78, 131, .065);
+  border: 1px solid var(--surface-card-border, #dfe6f0);
+  background: var(--surface-card, #fbfcff);
+  box-shadow: var(--surface-card-shadow, 0 6px 18px rgba(30, 55, 90, .06));
   color: var(--rai-ink);
   cursor: default;
-  transition: border-color .3s ease, box-shadow .3s ease, background .3s ease, transform .3s ease;
+  transition: border-color .26s ease, box-shadow .26s ease, background .26s ease, transform .26s ease;
 }
 
 .rai-node:hover,
 .rai-node:focus-visible {
-  border-color: rgba(49, 143, 228, .56);
+  border-color: var(--surface-card-border-alt, #d8e3f2);
   background: #fff;
-  box-shadow: 0 12px 28px rgba(37, 99, 173, .13);
+  box-shadow: var(--surface-card-shadow-hover, 0 12px 24px rgba(30, 55, 90, .09));
   outline: none;
   transform: translateY(-2px);
 }
@@ -177,7 +177,7 @@
 
 .rai-node.is-active {
   border-color: rgba(57, 137, 226, .82);
-  box-shadow: 0 8px 25px rgba(41, 127, 216, .16), 0 0 0 3px rgba(60, 142, 231, .07);
+  box-shadow: 0 7px 20px rgba(41, 127, 216, .1), 0 0 0 2px rgba(60, 142, 231, .06);
 }
 
 .rai-node__icon {
@@ -268,11 +268,10 @@
   pointer-events: none;
 }
 
-.rai-hub__brand {
+.rai-hub__bot {
   display: block;
-  width: 132px;
-  height: 40px;
-  object-fit: contain;
+  font-size: 42px;
+  line-height: 1;
 }
 
 .rai-hub__caption {
@@ -303,10 +302,10 @@
   min-height: 264px;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(191, 207, 228, .8);
+  border: 1px solid var(--surface-card-border, #dfe6f0);
   border-radius: 17px;
   background: #fff;
-  box-shadow: 0 14px 32px rgba(39, 67, 103, .09);
+  box-shadow: 0 10px 26px rgba(30, 55, 90, .07);
   transform: translate(-50%, -50%);
 }
 
@@ -493,10 +492,10 @@
   align-items: center;
   margin-top: 30px;
   padding: 20px 24px 16px;
-  border: 1px solid rgba(177, 199, 226, .58);
+  border: 1px solid var(--surface-card-border, #dfe6f0);
   border-radius: 18px;
-  background: rgba(255, 255, 255, .76);
-  box-shadow: 0 8px 24px rgba(46, 85, 134, .04);
+  background: var(--surface-card-soft, #f9fbff);
+  box-shadow: 0 5px 16px rgba(30, 55, 90, .045);
 }
 
 .rai-controls__list {
@@ -699,9 +698,8 @@
     transform: none;
   }
 
-  .rai-hub__brand {
-    width: 122px;
-    height: 37px;
+  .rai-hub__bot {
+    font-size: 38px;
   }
 
   .rai-hub__detail {

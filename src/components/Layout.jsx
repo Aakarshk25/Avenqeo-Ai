@@ -50,6 +50,8 @@ const FOOTER_COLUMNS = [
       { label: 'Terms of Service', to: '/terms-of-service' },
       { label: 'Cookie Policy', to: '/cookie-policy' },
       { label: 'Data Privacy & Security', to: '/data-privacy-security' },
+      { label: 'Refund & Cancellation Policy', to: '/refund-policy' },
+      { label: 'Legal Contact & Grievance', to: '/legal-contact' },
     ],
   },
 ]
