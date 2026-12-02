@@ -572,16 +572,14 @@ function PhilosophyVisual() {
 function BusinessChallenge() {
   const [selectedChallenge, setSelectedChallenge] = useState(challenges[0].id)
   const [rotationReset, setRotationReset] = useState(0)
-  const [isHovered, setIsHovered] = useState(false)
   const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false)
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { once: false, amount: 0.1 })
   const prefersReducedMotion = useReducedMotion()
   const activeChallenge = challenges.find((challenge) => challenge.id === selectedChallenge) || challenges[0]
-  const isPaused = isHovered || hasKeyboardFocus
 
   useEffect(() => {
-    if (!isInView || prefersReducedMotion || isPaused) return undefined
+    if (!isInView || prefersReducedMotion || hasKeyboardFocus) return undefined
 
     const timer = window.setInterval(() => {
       setSelectedChallenge((activeId) => {
@@ -591,7 +589,7 @@ function BusinessChallenge() {
     }, 9500)
 
     return () => window.clearInterval(timer)
-  }, [isInView, isPaused, prefersReducedMotion, rotationReset])
+  }, [isInView, hasKeyboardFocus, prefersReducedMotion, rotationReset])
 
   const selectChallenge = (challengeId) => {
     setSelectedChallenge(challengeId)
@@ -609,8 +607,6 @@ function BusinessChallenge() {
       ref={sectionRef}
       className="section challenge-section"
       id="solutions"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       onPointerDownCapture={() => setHasKeyboardFocus(false)}
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setHasKeyboardFocus(true)
