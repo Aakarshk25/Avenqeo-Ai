@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avenqeo-ai.in/sitemap.xml

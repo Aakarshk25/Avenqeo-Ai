@@ -12,7 +12,7 @@ const LegalPolicy = lazy(() => import('./pages/LegalPolicy.jsx'))
 
 const PAGE_METADATA = {
   '/': {
-    title: 'AVENQEO AI | The Intelligent Workforce',
+    title: 'Avenqeo AI | Intelligent Digital Employees & AI Automation',
     description: 'Meet Avenqeo AI digital employees, designed to coordinate business workflows and work alongside your team.',
   },
   '/about': {
@@ -30,26 +30,32 @@ const PAGE_METADATA = {
   '/privacy-policy': {
     title: 'Privacy Policy Draft | Avenqeo AI',
     description: 'Avenqeo AI privacy policy draft. This page requires legal review before publication.',
+    indexable: false,
   },
   '/terms-of-service': {
     title: 'Terms of Service Draft | Avenqeo AI',
     description: 'Avenqeo AI terms of service draft. This page requires legal review before publication.',
+    indexable: false,
   },
   '/cookie-policy': {
     title: 'Cookie Policy Draft | Avenqeo AI',
     description: 'Avenqeo AI cookie policy draft. This page requires legal review before publication.',
+    indexable: false,
   },
   '/data-privacy-security': {
     title: 'Data Privacy & Security Draft | Avenqeo AI',
     description: 'Avenqeo AI data privacy and security draft. This page requires legal review before publication.',
+    indexable: false,
   },
   '/refund-policy': {
     title: 'Refund & Cancellation Policy Draft | Avenqeo AI',
     description: 'Avenqeo AI refund and cancellation policy draft. This page requires legal review before publication.',
+    indexable: false,
   },
   '/legal-contact': {
     title: 'Legal Contact & Grievance Draft | Avenqeo AI',
     description: 'Avenqeo AI legal contact and grievance information draft. This page requires legal review before publication.',
+    indexable: false,
   },
 }
 
@@ -58,13 +64,32 @@ function RouteMetadata() {
 
   useEffect(() => {
     const routePath = pathname.replace(/\/+$/, '') || '/'
-    const metadata = PAGE_METADATA[routePath] || {
-      title: 'Page Not Found | Avenqeo AI',
-      description: 'The page you are looking for could not be found.',
-    }
+    const metadata = PAGE_METADATA[routePath]
+    const description = metadata?.description || 'The page you are looking for could not be found.'
+    const title = metadata?.title || 'Page Not Found | Avenqeo AI'
+    const indexable = Boolean(metadata && metadata.indexable !== false)
+    const canonicalUrl = `https://avenqeo-ai.in${routePath === '/' ? '/' : routePath}`
 
-    document.title = metadata.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description)
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', indexable ? 'index, follow' : 'noindex, nofollow')
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl)
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description)
+
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (metadata) {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.setAttribute('rel', 'canonical')
+        document.head.appendChild(canonical)
+      }
+      canonical.setAttribute('href', canonicalUrl)
+    } else {
+      canonical?.remove()
+    }
   }, [pathname])
 
   return null
@@ -148,4 +173,3 @@ export default function App() {
     </MotionConfig>
   )
 }
-
