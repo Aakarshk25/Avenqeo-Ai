@@ -1,36 +1,16 @@
 {
   "rewrites": [
     {
-      "source": "/book-a-demo",
-      "destination": "/"
+      "source": "/sitemap.xml",
+      "destination": "/sitemap.xml"
     },
     {
-      "source": "/about",
-      "destination": "/"
-    },
-    {
-      "source": "/faq",
-      "destination": "/"
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/"
-    },
-    {
-      "source": "/terms-of-service",
-      "destination": "/"
-    },
-    {
-      "source": "/cookie-policy",
-      "destination": "/"
-    },
-    {
-      "source": "/data-privacy-security",
-      "destination": "/"
+      "source": "/robots.txt",
+      "destination": "/robots.txt"
     },
     {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/index.html"
     }
   ]
 }
